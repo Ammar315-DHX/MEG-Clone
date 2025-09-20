@@ -1,0 +1,59 @@
+<footer class="w-full bg-white">
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <ion-grid>
+      <ion-row class="ion-align-items-start ion-justify-content-between">
+
+        <ion-col size="12" size-md="auto" class="flex items-start justify-center md:justify-start mb-4 md:mb-0">
+          <div style="height: 150px;width: 150px;"
+            class="h-24 w-24 rounded-md bg-black text-white grid place-items-center text-2xl font-extrabold select-none">
+            MEG
+          </div>
+        </ion-col>
+
+        <ion-col size="12" size-md="5" class="text-start">
+          <h3 class="text-black font-bold mb-2">{{ company }}</h3>
+          <p class="text-sm text-gray-700">
+            <span class="font-semibold text-black">Phone:</span> {{ phone }}
+          </p>
+          <p class="text-sm text-gray-700">
+            <span class="font-semibold text-black">Email:</span> {{ email }}
+          </p>
+          <p class="text-sm text-gray-700">
+            <span class="font-semibold text-black">Address:</span> {{ address }}
+          </p>
+        </ion-col>
+
+        <ion-col size="12" size-md="4" class="text-start">
+          <h4 class="text-black font-bold mb-1">Our Timings</h4>
+          <div class="flex flex-col md:flex-row items-center md:justify-between text-sm text-black">
+            <span>{{ days }}</span>
+            <span class="text-gray-500">{{ timing }}</span>
+          </div>
+
+          <div class="flex justify-center gap-4 mt-3 text-sm">
+            <a class="underline text-gray-700" href="#" rel="noopener">Terms and conditions</a>
+            <a class="underline text-gray-700" href="#" rel="noopener">Privacy Policy</a>
+            <a class="underline text-gray-700" href="#" rel="noopener">Sitemap</a>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <hr class="my-4 border-black" />
+
+    <div class="text-center text-xs text-gray-600">
+      © 2025 Powered by
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-500 font-semibold">
+        Blink Co.
+      </span>
+    </div>
+  </div>
+
+  <button (click)="onGoTop()" aria-label="Go to top"
+    class="fixed bottom-6 right-6 h-10 w-10 rounded-full bg-black text-white grid place-items-center shadow-lg hover:opacity-90">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+</footer>

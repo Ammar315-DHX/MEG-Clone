@@ -1,0 +1,7 @@
+{
+  "name": "MEG",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

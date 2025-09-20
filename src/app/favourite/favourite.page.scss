@@ -1,0 +1,12 @@
+ion-header,
+ion-toolbar {
+    --background: black;
+}
+
+/* Optional: fine-tune spacing for the page */
+.fav-container {
+  max-width: 48rem; /* ~768px */
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem; /* fallback if Tailwind not present */
+}

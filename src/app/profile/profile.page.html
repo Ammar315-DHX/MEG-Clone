@@ -1,0 +1,64 @@
+<ion-header class="ion-no-border shadow-sm">
+  <ion-toolbar class="bg-black">
+    <div class="max-w-6xl mx-auto w-full flex items-center justify-between px-4 py-2">
+      <a routerLink="/" class="flex items-center gap-2">
+        <img src="assets/meglogo.jpeg" alt="Logo" class="h-16 w-auto" />
+      </a>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="max-w-md mx-auto px-4 py-8">
+    <h1 class="text-2xl font-extrabold text-white text-center">Account</h1>
+
+    <div *ngIf="user as u; else authForms" class="mt-6 bg-black rounded-2xl shadow-sm border border-gray-200 p-6">
+      <p class="text-sm text-gray-500">Signed in as</p>
+      <p class="text-lg font-extrabold text-white">{{ u.name }}</p>
+      <p class="text-sm text-gray-600">{{ u.email }}</p>
+
+      <button (click)="logout()"
+        class="mt-6 w-full bg-black text-white font-extrabold text-sm py-3 rounded-xl shadow-md border border-transparent hover:bg-white hover:text-black hover:border-black transition-all duration-300 ease-in-out">Sign
+        out</button>
+    </div>
+
+    <ng-template #authForms>
+      <!-- Ion Segment Toggle -->
+      <ion-segment mode="ios" [value]="mode" (ionChange)="onSegmentChange($event)" class="mt-6">
+        <ion-segment-button value="login">
+          <ion-label>Login</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="register">
+          <ion-label>Register</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <form (ngSubmit)="submit()" class="mt-6 bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+        <div *ngIf="error" class="mb-4 rounded-md bg-red-50 text-red-700 px-3 py-2 text-sm">{{ error }}</div>
+
+        <div *ngIf="mode === 'register'" class="mb-4">
+          <label class="block text-xs font-bold text-gray-700 mb-1">Full name</label>
+          <input [(ngModel)]="name" name="name" type="text"
+            class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm" placeholder="John Doe" />
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-xs font-bold text-gray-700 mb-1">Email</label>
+          <input [(ngModel)]="email" name="email" type="email"
+            class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm" placeholder="you@example.com" />
+        </div>
+
+        <div class="mb-1">
+          <label class="block text-xs font-bold text-gray-700 mb-1">Password</label>
+          <input [(ngModel)]="password" name="password" type="password"
+            class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm" placeholder="••••••••" />
+        </div>
+
+        <button type="submit"
+          class="mt-4 w-full bg-black text-white font-extrabold text-sm py-3 rounded-xl shadow-md border border-transparent hover:bg-white hover:text-black hover:border-black transition-all duration-300 ease-in-out">
+          {{ mode === 'login' ? 'Login' : 'Create account' }}
+        </button>
+      </form>
+    </ng-template>
+  </div>
+</ion-content>

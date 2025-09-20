@@ -1,0 +1,111 @@
+<ion-header class="ion-no-border shadow-sm">
+  <ion-toolbar class="bg-black">
+    <div class="max-w-6xl mx-auto w-full flex items-center justify-between px-4 py-2">
+      <a routerLink="/" class="flex items-center gap-2">
+        <img src="assets/meglogo.jpeg" alt="Logo" class="h-16 w-auto" />
+      </a>
+      <div class="flex items-center gap-3">
+        <ion-button (click)="register()" fill="clear" color="white"
+          class="border border-white text-white rounded-md text-sm font-medium hover:bg-white hover:text-black transition-all duration-200">
+          Sign in / Register
+        </ion-button>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="max-w-2xl mx-auto px-4 py-6"
+    style="margin-top: 10px;border-radius: 20px;background-color: rgba(49, 48, 47, 0.412);">
+
+    <p class="text-xl font-extrabold text-gray-900 dark:text-gray-100">Your Cart</p>
+
+    <!-- dotted hr -->
+    <hr class="border-t border-dotted border-gray-400 dark:border-gray-600 my-4">
+
+    <!-- Items list -->
+    <div *ngFor="let it of items; let last = last" class="pb-6">
+      <div class="flex items-start gap-3">
+        <img [src]="it.image" [alt]="it.title"
+          class="w-16 h-16 rounded-md object-cover flex-shrink-0 shadow-sm border border-gray-200 dark:border-gray-700" />
+
+        <div class="min-w-0 flex-1">
+          <h3 class="text-base font-extrabold text-gray-900 dark:text-gray-100 leading-tight truncate">
+            {{ it.title }}
+          </h3>
+          <p *ngIf="getDescription(it.title) as desc" class="text-sm text-gray-500 dark:text-gray-400 truncate">
+            {{ desc }}
+          </p>
+        </div>
+
+        <div class="text-sm font-extrabold text-gray-900 dark:text-gray-100 whitespace-nowrap">
+          {{ it.price }}
+        </div>
+      </div>
+
+      <!-- Qty -->
+      <div class="mt-3">
+        <div class="inline-flex items-center gap-2">
+          <div
+            class="w-10 h-8 rounded-md bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 grid place-items-center shadow-sm select-none">
+            <span class="text-sm font-extrabold text-black dark:text-white">{{ it.quantity }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!last" class="mt-6 border-b border-dotted border-gray-300 dark:border-gray-600"></div>
+    </div>
+
+    <!-- When nothing is in cart -->
+    <div *ngIf="items.length === 0" class="py-12 text-center">
+      <p class="text-lg font-bold text-gray-500 dark:text-gray-400">
+        🛒 Nothing is added in your cart
+      </p>
+    </div>
+
+    <!-- dotted hr -->
+    <hr class="border-t border-dotted border-gray-400 dark:border-gray-600 my-4">
+
+    <!-- Add more -->
+    <ion-button fill="clear" expand="block"
+      class="mt-4 text-sm font-extrabold underline text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors duration-200"
+      (click)="addMoreItems()">
+      + Add more items
+    </ion-button>
+
+    <!-- Totals -->
+    <div *ngIf="items.length > 0" class="mt-6">
+      <div class="flex items-center justify-between text-sm mb-2">
+        <span class="text-gray-600 dark:text-gray-400">Subtotal</span>
+        <span class="text-gray-900 dark:text-gray-100">Rs. {{ subtotal.toFixed(2) }}</span>
+      </div>
+      <div class="flex items-center justify-between text-sm mb-3">
+        <span class="text-gray-600 dark:text-gray-400">Delivery Charges</span>
+        <span class="text-gray-900 dark:text-gray-100">Rs. {{ deliveryCharges.toFixed(2) }}</span>
+      </div>
+      <div class="flex items-center justify-between text-lg">
+        <span class="font-extrabold text-gray-900 dark:text-gray-100">Grand total</span>
+        <span class="font-extrabold text-gray-900 dark:text-gray-100">Rs. {{ grandTotal.toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <button *ngIf="items.length > 0"
+      class="mt-6 w-full bg-black text-white font-extrabold text-sm py-3 rounded-xl shadow-md border border-transparent hover:bg-white hover:text-black hover:border-black transition-all duration-300 ease-in-out"
+      (click)="placeOrder()">
+      Place Order
+    </button>
+
+    <div *ngIf="showThankYou" class="fixed inset-0 z-50">
+      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="relative h-full w-full grid place-items-center">
+        <div class="bg-black rounded-2xl shadow-2xl px-6 py-6 text-center w-[90%] max-w-sm">
+          <div class="mx-auto mb-3 rounded-full grid place-items-center">
+            <p class="text-6xl">🎊</p>
+          </div>
+          <p class="text-base font-extrabold text-white">Thank you!</p>
+          <p class="mt-1 text-sm text-white">Your order has been placed successfully.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
